@@ -19,6 +19,8 @@
     --text-2: #54595d;
     --muted: #72777d;
     --edge: #c8ccd1;
+    --ring: #c8ccd1;      /* rank rings (radial view) */
+    --spoke: #a2a9b1;     /* lines between themes (radial view) */
     --highlight: #202122;
     --accent: #3366cc;
     --accent-bg: #eaf3ff;
@@ -40,6 +42,8 @@
     --text-2: #a2a9b1;
     --muted: #8a8f94;
     --edge: #404244;
+    --ring: #54595d;
+    --spoke: #72777d;
     --highlight: #eaecf0;
     --accent: #88a3e8;
     --accent-bg: #233566;
@@ -115,7 +119,7 @@
   .stats-bar.few .tile:not(:first-child) b { color: var(--muted); }
   .stats-note { color: var(--text); font-weight: 600; font-size: 12px; margin: -6px 0 12px; }
 
-  /* Layout: filter sidebar | (infobox) graph */
+  /* Layout: filter sidebar | graph (infobox), with the infobox on the right as on Wikipedia */
   .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; align-items: start; }
   .layout.filters-hidden { grid-template-columns: minmax(0, 1fr); }
   .layout.filters-hidden #filters { display: none; }
@@ -123,6 +127,7 @@
   .center .chart { flex: 1; min-width: 0; }
   .center #details { flex: 0 0 300px; overflow-y: auto; }
   .layout:not(.has-details) #details { display: none; }
+  @media (min-width: 961px) { .center #details { order: 2; } }
   @media (max-width: 960px) {
     .layout { grid-template-columns: minmax(0, 1fr); }
     .center { flex-direction: column; align-items: stretch; }
@@ -173,9 +178,9 @@
   svg { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; }
   svg:active { cursor: grabbing; }
   .ring, .spoke, .edge, .hl-edge, .node, .seed { vector-effect: non-scaling-stroke; }
-  .ring { fill: none; stroke: var(--surface-3); }
-  .ring-label { fill: var(--muted); font-size: 10px; }
-  .spoke { stroke: var(--surface-3); }
+  .ring { fill: none; stroke: var(--ring); stroke-width: 1px; }
+  .ring-label { fill: var(--text-2); font-size: 10px; }
+  .spoke { stroke: var(--spoke); stroke-width: 1px; }
   .edge { stroke: var(--edge); }
   .hl-edge { stroke: var(--highlight); stroke-opacity: 0.5; }
   .node { cursor: pointer; }

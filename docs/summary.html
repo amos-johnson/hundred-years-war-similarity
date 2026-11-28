@@ -105,10 +105,20 @@ figcaption { font-size: 0.88rem; color: var(--muted); }
 .scale .ends { position: absolute; top: 42px; font-size: 0.72rem; color: var(--muted); }
 .why { font-size: 0.92rem; color: var(--muted); }
 
+.pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pair { background: var(--card); border: 1px solid var(--line); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pair h3 { font-size: 1.3rem; }
+.pair h3 .arrow { color: var(--muted); font-family: var(--font-body); font-size: 1rem; padding: 0 4px; }
+.pair .themes { font-size: 0.8rem; color: var(--muted); }
+.pair .scores { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.pair .scores b { color: var(--ink); font-weight: 600; }
+.pair .story { font-size: 0.92rem; }
+.pair .try { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; margin-top: auto; }
+
 footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.85rem; color: var(--muted); }
 
 @media (max-width: 860px) {
-  .g-2, .g-21, .g-3 { grid-template-columns: minmax(0, 1fr); }
+  .g-2, .g-21, .g-3, .pairs { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
   .diagrams { grid-template-columns: minmax(0, 1fr); }
@@ -314,6 +324,43 @@ footer p + p { margin-top: 6px; }
     </div>
   </div>
   <p class="small muted">Each bar runs from rank 1 (closest to the war, dark) to 788 (farthest, light). The grey tick is the median of all articles.</p>
+</section>
+
+<!-- 5. Surprises -->
+<section>
+  <div class="sec-head"><span class="sec-num">05</span><h2>Surprises in the graph</h2></div>
+  <p class="muted">For each article, its most related article in a <em>different</em> theme.</p>
+  <div class="pairs">
+    <div class="pair">
+      <h3>Henry V<span class="arrow">→</span>Battle of Agincourt</h3>
+      <p class="themes">English monarchy → Lancastrian phase (1415–1453)</p>
+      <p class="scores">Milne–Witten <b>0.982</b> · in-link 0.83 · out-link 0.24</p>
+      <p class="story">Henry V’s most related article outside his own theme is the battle that made him famous: the 1415 victory that turned his campaign and that Shakespeare put at the center of <i>Henry V</i>.</p>
+      <p class="try">Select <i>Henry V of England</i>: Agincourt is #5, after four other English kings.</p>
+    </div>
+    <div class="pair">
+      <h3>Jean Froissart<span class="arrow">→</span>Philippa of Hainault</h3>
+      <p class="themes">Edwardian phase (1337–1360) and cited scholarship → English monarchy</p>
+      <p class="scores">Milne–Witten <b>0.949</b> · in-link 0.75 · out-link 0.06</p>
+      <p class="story">The war’s best-known chronicler sits closest to a queen. Philippa, Edward III’s wife, came from Hainaut like Froissart, and he served in her household from 1361 until her death in 1369: she was his patron.</p>
+      <p class="try">Select <i>Jean Froissart</i>: Philippa is #2, right after his own <i>Chronicles</i>.</p>
+    </div>
+    <div class="pair">
+      <h3>Pale of Calais<span class="arrow">→</span>Siege of Calais (1558)</h3>
+      <p class="themes">Edwardian phase (1337–1360) and cited scholarship → Anglo-French conflicts beyond the war</p>
+      <p class="scores">Milne–Witten <b>0.981</b> · in-link 0.84 · out-link 0.18</p>
+      <p class="story">Edward III took Calais in 1347. The war ended in 1453, but England held Calais for 105 more years, until France retook it in 1558. The graph joins the war’s first conquest to its real ending.</p>
+      <p class="try">Select <i>Pale of Calais</i>: the 1558 siege is #1.</p>
+    </div>
+    <div class="pair">
+      <h3>Salic law<span class="arrow">→</span>Isabella of France</h3>
+      <p class="themes">French monarchy and feudalism → English monarchy</p>
+      <p class="scores">Milne–Witten <b>0.913</b> · in-link 0.68 · out-link 0.05</p>
+      <p class="story">Salic law barred inheriting the French crown through a woman. Isabella was Edward III’s mother and the daughter of Philip IV: his claim to France came through her, and this rule kept him from it. The war’s cause, in two articles.</p>
+      <p class="try">Select <i>Salic law</i>, then Theme → English monarchy: Isabella is #1.</p>
+    </div>
+  </div>
+  <p class="small muted">All four pairs are driven by in-links: the two articles share few of their own links (low out-link), but many other Wikipedia pages link to both. A chronicler and a queen aren’t similar things, yet Wikipedia keeps mentioning them together: relatedness, not similarity.</p>
 </section>
 
 <footer><p>Data: Wikipedia API, collected 29 Sep – 8 Oct 2026. Relatedness: Milne, D. &amp; Witten, I. H. (2008), <i>An effective, low-cost measure of semantic relatedness obtained from Wikipedia links</i>. Code and notebooks: <a href="https://github.com/amos-johnson/hundred-years-war-similarity">github.com/amos-johnson/hundred-years-war-similarity</a>.</p><p>Article titles and descriptions come from <a href="https://en.wikipedia.org/">Wikipedia</a> and are available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 License</a>. This project is not affiliated with the Wikimedia Foundation.</p></footer>
