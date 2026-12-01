@@ -188,7 +188,7 @@
   .seed { fill: var(--text); cursor: pointer; }
   .seed.selected { stroke: var(--accent); stroke-width: 2px; }
   .label {
-    fill: var(--text); font-family: var(--serif); font-size: 13px; font-weight: 400; pointer-events: none;
+    fill: var(--text); font-family: var(--serif); font-weight: 400; pointer-events: none;  /* size: sizeLabels() */
     paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round;
   }
 
@@ -647,14 +647,36 @@
     const cos = Math.cos(mid), sin = Math.sin(mid);
     return { x: cos * 1.1 * S, y: -sin * 1.1 * S, anchor: cos > 0.25 ? "start" : cos < -0.25 ? "end" : "middle" };
   };
+  // Theme names: one line up to 18 characters; two up to 40, split at the middle word; longer names
+  // (the two phase themes with years) get three lines, broken so the longest is as short as possible,
+  // which keeps them clear of the "How to read it" note.
+  function wrapLabel(name) {
+    const words = name.split(" ");
+    if (name.length <= 18) return [name];
+    if (name.length <= 40 || words.length < 3) {
+      const half = Math.ceil(words.length / 2);
+      return [words.slice(0, half).join(" "), words.slice(half).join(" ")];
+    }
+    const n = 3;
+    let best = null;
+    const tryBreaks = (start, left, acc) => {
+      if (left === 1) {
+        const lines = [...acc, words.slice(start).join(" ")];
+        const width = Math.max(...lines.map(l => l.length));
+        if (!best || width < best.width) best = { lines, width };
+        return;
+      }
+      for (let k = start + 1; k <= words.length - left + 1; k++) tryBreaks(k, left - 1, [...acc, words.slice(start, k).join(" ")]);
+    };
+    tryBreaks(0, n, []);
+    return best.lines;
+  }
   const labelSel = gLabels.selectAll("text").data(G.clusters).join("text").attr("class", "label");
   labelSel.each(function (c) {
-    const words = c.name.split(" ");
-    const half = Math.ceil(words.length / 2);
-    const lines = c.name.length > 18 ? [words.slice(0, half).join(" "), words.slice(half).join(" ")] : [c.name];
+    const lines = wrapLabel(c.name);
     d3.select(this).selectAll("tspan").data(lines).join("tspan")
       .attr("x", 0)
-      .attr("dy", (d, i) => i === 0 ? (lines.length === 2 ? "-0.2em" : "0.35em") : "1.15em")
+      .attr("dy", (d, i) => i === 0 ? `${0.35 - (lines.length - 1) * 0.575}em` : "1.15em")
       .text(d => d);
   });
   labelSel.attr("text-anchor", c => labelPos(c).anchor)
@@ -729,6 +751,7 @@
   function setView(view) {
     if (view === state.view) return;
     state.view = view;
+    sizeLabels();
     document.getElementById("chart-note").hidden = view !== "network";
     document.querySelectorAll(".howto-view").forEach(p => { p.hidden = p.dataset.view !== view; });
     d3.selectAll(".toggle button").attr("aria-pressed", function () { return this.dataset.view === view; });
@@ -762,10 +785,18 @@
     // Marks and text keep (roughly) their on-screen size while positions spread apart.
     nodeSel.attr("r", R / Math.sqrt(k));
     seedSel.attr("transform", `scale(${1 / Math.sqrt(k)})`);
-    labelSel.style("font-size", `${12 / k}px`).style("stroke-width", `${4 / k}px`);
+    sizeLabels();
     gScale.selectAll("text").style("font-size", `${10 / k}px`).attr("y", r => -radiusOfRank(r) - 3 / k);
   });
   svg.call(zoom).on("dblclick.zoom", null);
+  // Theme labels: larger in the radial view, where they sit around the rim with room to spare; smaller in
+  // the network view, where themes sit close together. Divided by the zoom so their on-screen size holds.
+  const LABEL_PX = { radial: 16, network: 13 };
+  function sizeLabels() {
+    const k = state.zoomK;
+    labelSel.style("font-size", `${LABEL_PX[state.view] / k}px`).style("stroke-width", `${4 / k}px`);
+  }
+  sizeLabels();
   function centerOn(i) {
     const [x, y] = i === "seed" ? [0, 0] : xy(nodes[i]);
     const k = Math.max(state.zoomK, 2.5);
