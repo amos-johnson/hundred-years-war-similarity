@@ -7,3 +7,7 @@ data/processed/*.csv
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
+
+# Claude Code files, local only
+CLAUDE.md
+.claude/

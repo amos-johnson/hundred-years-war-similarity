@@ -32,7 +32,7 @@ Draft for Amos to edit. One label per article: **what kind of thing the article 
 - **Revolutions and long-run historical processes** (French Revolution, Great Divergence, Christianization) → periods, culture and religion.
 
 ## Who labeled what
-`labels.csv` has a `source` column: **Amos (random sample)**, 199 articles, the only ones used to estimate accuracy; **Claude (round 1, uncertain articles)**, 50 articles the model was least sure about, labeled with this codebook on 24 Nov 2026 and approved by Amos, including the 14 doubtful calls marked `unsure` in `to_label_round1.csv`.
+`labels.csv` has a `source` column: **Amos (random sample)**, 199 articles, the only ones used to estimate accuracy; **Active learning (round 1, uncertain articles)**, 50 articles the model was least sure about, labeled with this codebook on 24 Nov 2026 and approved by Amos, including the 14 doubtful calls marked `unsure` in `to_label_round1.csv`.
 
 ## Changes from the first labels (24 Nov 2026)
 Original labels are kept in `labels_original.csv`. "battles" was split into battles and sieges vs wars and campaigns; "institutions and society" into institutions, titles and concepts vs periods, culture and religion; films, incidents and periods moved out of "other"; biography → historical people, with modern scholars moved to scholarship and media; the seed's label removed.
